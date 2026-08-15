@@ -1,0 +1,23 @@
+{
+  "name": "discord-ws-repeater",
+  "description": "",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GrapeColor/discord-ws-repeater.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "discord-api-types": "^0.38.53",
+    "dotenv": "^17.4.2",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@discordjs/rest": "^2.6.3",
+    "@discordjs/ws": "^2.0.4",
+    "bufferutil": "^4.1.0"
+  }
+}
