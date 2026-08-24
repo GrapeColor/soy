@@ -1,25 +1,28 @@
+import { createRequire } from 'node:module';
 import type { GatewayDispatchPayload } from 'discord-api-types/v10';
-import type { RepeaterStrategy } from './RepeaterStrategy.js';
+import type { Driver } from './Driver.js';
+
+const require = createRequire(import.meta.url);
 
 export class Repeater {
-	private repeaterStrategy: RepeaterStrategy | null = null;
+	private driver: Driver | null = null;
 
 	public initialize(): void {
-		const repeaterStrategyName = process.env['REPEATER_STRATEGY'] as string;
+		const driverName = process.env['DRIVER'] as string;
 
 		try {
-			this.repeaterStrategy = new (
-				require(`./strategies/${repeaterStrategyName}RepeaterStrategy.js`).default
+			this.driver = new (
+				require(`./drivers/${driverName}Driver.js`).default
 			)();
 		} catch (error) {
-			throw new Error(`Failed to initialize repeater strategy: ${repeaterStrategyName}`);
+			throw new Error(`Failed to initialize driver: ${driverName}`);
 		}
 	}
 
 	public repeat(payload: GatewayDispatchPayload): void {
-		if (this.repeaterStrategy == null) {
-			throw new Error('Repeater strategy is not initialized.');
+		if (this.driver == null) {
+			throw new Error('Driver is not initialized.');
 		}
-		this.repeaterStrategy.repeat({ event: payload.t, data: payload.d });
+		this.driver.send({ event: payload.t, data: payload.d });
 	}
 }

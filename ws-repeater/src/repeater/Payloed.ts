@@ -1,6 +1,6 @@
 import type { GatewayDispatchEvents } from 'discord-api-types/v10';
 
-export interface RepeatingPayload {
+export interface Payload {
 	event: GatewayDispatchEvents;
 	data: unknown;
 }
