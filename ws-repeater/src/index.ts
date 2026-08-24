@@ -8,7 +8,6 @@ const wsManager = new WebSocketManager({
 });
 
 const repeater = new Repeater();
-repeater.initialize();
 
 wsManager.on(WebSocketShardEvents.Dispatch, (payload) => repeater.repeat(payload));
 

@@ -5,9 +5,9 @@ import type { Driver } from './Driver.js';
 const require = createRequire(import.meta.url);
 
 export class Repeater {
-	private driver: Driver | null = null;
+	private driver: Driver;
 
-	public initialize(): void {
+	public constructor() {
 		const driverName = process.env['DRIVER'] as string;
 
 		try {
@@ -20,9 +20,6 @@ export class Repeater {
 	}
 
 	public repeat(payload: GatewayDispatchPayload): void {
-		if (this.driver == null) {
-			throw new Error('Driver is not initialized.');
-		}
 		this.driver.send({ event: payload.t, data: payload.d });
 	}
 }
